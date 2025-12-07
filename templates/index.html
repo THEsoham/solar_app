@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar DC Power Predictor</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- JS -->
+    <script defer src="/static/script.js"></script>
+</head>
+<body>
+
+<div class="theme-toggle" onclick="toggleTheme()">
+    <i class="fa-solid fa-sun"></i>
+</div>
+
+<div class="container">
+
+    <header>
+        <h1>⚡ Solar DC Power Predictor</h1>
+        <p class="subtitle">Enter the environmental parameters to estimate DC power output.</p>
+    </header>
+
+    <form action="/predict" method="POST" onsubmit="return validateForm()">
+
+        <div class="input-container">
+            <label><i class="fa-solid fa-sun"></i> Solar Irradiation (W/m²)</label>
+            <input type="number" step="0.01" name="IRRADIATION" id="irr" placeholder="0 - 1200">
+        </div>
+
+        <div class="input-container">
+            <label><i class="fa-solid fa-clock"></i> DC Power (1-hour Lag)</label>
+            <input type="number" step="0.01" name="DC_lag_1" id="lag1" placeholder="0 - 500">
+        </div>
+
+        <div class="input-container">
+            <label><i class="fa-solid fa-calendar-day"></i> DC Power (24-hour Lag)</label>
+            <input type="number" step="0.01" name="DC_lag_24" id="lag24" placeholder="0 - 500">
+        </div>
+
+        <div class="input-container">
+            <label><i class="fa-solid fa-chart-line"></i> 3-Hour Rolling DC Power</label>
+            <input type="number" step="0.01" name="DC_roll_3" id="roll" placeholder="0 - 500">
+        </div>
+
+        <div class="input-container">
+            <label><i class="fa-solid fa-temperature-high"></i> Module Temperature (°C)</label>
+            <input type="number" step="0.01" name="MODULE_TEMPERATURE" id="temp" placeholder="20 - 80">
+        </div>
+
+        <button type="submit" class="btn">Predict DC Power ⚡</button>
+    </form>
+
+    {% if prediction_value %}
+        <div class="prediction-popup fade-in">
+            <h3>🔋 Predicted DC Power:</h3>
+            <p><strong>{{ prediction_value }} W</strong></p>
+        </div>
+    {% endif %}
+
+    <footer>
+        <p>Solar Forecasting © 2025 | Machine Learning Project</p>
+    </footer>
+</div>
+
+</body>
+</html>
